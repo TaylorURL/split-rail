@@ -16,7 +16,7 @@ The "Built by TaylorURL" footer bar, as a React component that every TaylorURL s
 - Under `pointer: coarse`, each link grows to a 44 px square with padding, given back as negative margin, so only the tappable area changes. The bar goes from 40 to 45 px.
 - Read the year in `America/Chicago`, not the machine's zone. A build running in UTC would print next year in the last hours of December.
 - Never drop `[data-taylorurl-bar]`, `[data-tu-right]` or the one taylorurl.com link. TaylorURL site checks find the bar by them, so dropping one makes every site report the bar missing. `npm test` asserts each by name.
-- `src/__tests__/` and `src/agents/` are left out of the package by `files` in package.json; keep them out.
+- `src/__tests__/` and `agents/` are left out of the package by `files` in package.json; keep them out.
 
 ## Commands
 
