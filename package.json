@@ -1,7 +1,7 @@
 {
   "name": "@taylorurl/split-rail",
   "version": "2026.44.2",
-  "description": "Footer credit bar for TaylorURL sites, as a React component",
+  "description": "The \"Built by TaylorURL\" footer bar on TaylorURL sites, as a React component",
   "type": "module",
   "main": "./src/index.js",
   "module": "./src/index.js",
