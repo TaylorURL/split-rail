@@ -48,4 +48,18 @@ npm run lint
 npm run format:check
 ```
 
+## Releasing
+
+`main` is the only long-lived branch. Make a short branch off `main` and open one pull request into `main`. It squash-merges once the `check` status passes.
+
+A merge doesn't reach any site until there's a new tag. To give sites a new bar, move `version` in `package.json` and the badge above in the same pull request. After it merges, tag the merge commit on `main` and push the tag:
+
+```bash
+git fetch origin
+git tag v<version> origin/main
+git push origin v<version>
+```
+
+Then move each site's pin to the new tag.
+
 Proprietary, all rights reserved. See [LICENSE.md](LICENSE.md).
