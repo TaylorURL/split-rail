@@ -78,10 +78,8 @@ function currentYear() {
   )
 }
 
-/**
- * Render inside the footer element: the bar takes its colors from its parent.
- * @param {{version?: string, year?: number}} props `version` shows when given; `year` overrides the Chicago year.
- */
+// Render inside the footer element: the bar takes its colors from its parent.
+// Props: `version` shows when given; `year` overrides the Chicago year.
 export default function SplitRail({ version, year } = {}) {
   const right = [
     link('s', STATUS, 'Status'),
