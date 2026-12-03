@@ -1,0 +1,8 @@
+{
+  "src": ["src"],
+  "entry": ["src/index.js"],
+  "acronyms": ["URL", "CSS"],
+  "names": ["Trenton", "Trent", "Taylor"],
+  "keep": [],
+  "keepWhy": {}
+}
