@@ -12,7 +12,7 @@ export default [
     },
   },
   {
-    files: ['test/**/*.mjs'],
+    files: ['src/__tests__/**/*.mjs'],
     languageOptions: {
       globals: {
         console: 'readonly',

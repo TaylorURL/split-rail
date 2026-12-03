@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { createElement } from 'react'
-import SplitRail from '../src/index.js'
+import SplitRail from '../index.js'
 
 /*
  * The markup below is not arbitrary: rail-probe.js finds the rail by
