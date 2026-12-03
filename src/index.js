@@ -1,12 +1,7 @@
 import { createElement as h } from 'react'
 
-/*
- * The rail names no ground and no ink. Every tone is mixed from the host's own
- * `currentColor` and the background stays transparent, so the band it sits in
- * shows through and one rail reads correctly under a white brochure footer and
- * a near-black dashboard one alike. `--tu-accent` is the single retargetable
- * colour, for a palette whose hover would otherwise fight the page.
- */
+// No background or text color: every tone mixes from the parent's currentColor, so one bar
+// fits light and dark footers. `--tu-accent` is the one color a site may override.
 const STYLE = `
 [data-taylorurl-bar] {
   --tu-accent: currentColor;
@@ -48,18 +43,8 @@ const STYLE = `
     transition: none;
   }
 }
-/*
- * A rail with two links in it holds two controls, and a control a thumb has to
- * hit is 44px or it is a miss. The links take that height where the pointer is
- * coarse; a mouse keeps the 11px line it has always had.
- *
- * The width comes from padding and the padding is given back as negative
- * margin, so each link's margin box is the size it was: the gutter, the gap
- * between the right-hand items and the rule above them all stay where they
- * are, and only the area that answers a tap is bigger. The bar itself is the
- * one thing that grows, from 40px to 45 - the 44px control and the rule above
- * it - because a bar cannot be shorter than the controls inside it.
- */
+/* Touch targets are 44px. Padding is given back as negative margin so only the tap area grows;
+   the bar goes from 40px to 45px because it cannot be shorter than its links. */
 @media (pointer: coarse) {
   [data-taylorurl-bar] {
     min-height: 44px;
@@ -83,9 +68,8 @@ function link(key, href, ...children) {
   return h('a', { key, href, target: '_blank', rel: 'noopener noreferrer' }, ...children)
 }
 
-// Every site this bar closes is run from Texas. Read off the machine instead,
-// a build in UTC stamps next year into the markup through the last hours of
-// December, and the browser that hydrates it disagrees.
+// Read the year in Chicago time: a build in UTC would print next year in the last hours of
+// December and disagree with the browser that hydrates it.
 const ZONE = 'America/Chicago'
 
 function currentYear() {
@@ -95,16 +79,8 @@ function currentYear() {
 }
 
 /**
- * The rail takes its colours from the element above it, so its place is inside
- * the footer element. At the app root it inherits the page body instead and
- * reads as a pale strip under a dark footer.
- *
- * @param {{version?: string, year?: number}} props
- *   `version` is whatever build string the project already publishes, and is
- *   left off by a project that publishes none. `year` is for a page that wants
- *   to name its own, and is rarely needed: the rail reads the year in the zone
- *   every site under this bar is run from, so a server render and the browser
- *   that hydrates it already agree.
+ * Render inside the footer element: the bar takes its colors from its parent.
+ * @param {{version?: string, year?: number}} props `version` shows when given; `year` overrides the Chicago year.
  */
 export default function SplitRail({ version, year } = {}) {
   const right = [
