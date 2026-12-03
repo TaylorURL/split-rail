@@ -2,8 +2,6 @@
 
 The "Built by TaylorURL" footer bar on TaylorURL sites, as a React component.
 
-<img src="https://img.shields.io/badge/version-2026.44.2-000000?style=for-the-badge" alt="Version 2026.44.2" />
-
 It's the thin bar at the very bottom of a TaylorURL site's footer. The left side says "Built by TaylorURL" and links to [taylorurl.com](https://www.taylorurl.com). The right side has a Status link to the [status page](https://www.taylorurl.com/status), the site's version and the year.
 
 Sites install it as a dependency instead of keeping their own copy, so a fix here reaches each site when it moves its pin.
@@ -52,7 +50,7 @@ npm run format:check
 
 `main` is the only long-lived branch. Make a short branch off `main` and open one pull request into `main`. It squash-merges once the `check` status passes.
 
-A merge doesn't reach any site until there's a new tag. To give sites a new bar, move `version` in `package.json` and the badge above in the same pull request. After it merges, tag the merge commit on `main` and push the tag:
+A merge doesn't reach any site until there's a new tag. To give sites a new bar, move `version` in `package.json` in the same pull request. After it merges, tag the merge commit on `main` and push the tag:
 
 ```bash
 git fetch origin
