@@ -10,7 +10,8 @@
   },
   "files": [
     "src",
-    "!src/__tests__"
+    "!src/__tests__",
+    "!src/agents"
   ],
   "sideEffects": false,
   "scripts": {
