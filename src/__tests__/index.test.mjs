@@ -1,14 +1,9 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { createElement } from 'react'
-import SplitRail from '../src/index.js'
+import SplitRail from '../index.js'
 
-/*
- * The markup below is not arbitrary: rail-probe.js finds the rail by
- * `[data-taylorurl-bar]`, counts attribution links by `a[href*="taylorurl.com"]`
- * excluding `/status`, and reads the right-hand group by `[data-tu-right]`. A
- * change here that drops one of those makes the stack checklist report the rail
- * as absent on every site at once, so each is asserted by name.
- */
+// Site checks find the bar by [data-taylorurl-bar] and [data-tu-right] and count taylorurl.com
+// links excluding /status; dropping one makes every site report the bar missing.
 const cases = []
 
 function check(name, ok, detail) {
@@ -36,8 +31,8 @@ check(
   'no status link'
 )
 
-// The probe counts attribution links excluding /status, and expects exactly one
-// per rail. Two would read as a hand-rolled credit sitting beside the shared bar.
+// Site checks expect exactly one taylorurl.com link besides /status; a second reads as a
+// hand-made credit beside the shared bar.
 const attribution = (withVersion.match(/href="https:\/\/www\.taylorurl\.com"/g) || []).length
 check('signs the page exactly once', attribution === 1, `${attribution} attribution link(s)`)
 
@@ -50,7 +45,7 @@ check(
   'no year rendered'
 )
 
-// It must declare no colour of its own: the ground it shows is the footer's.
+// The bar shows the footer's background, so it sets no color of its own.
 check('paints no ground', withVersion.includes('background: transparent'), 'ground is painted')
 check('mixes its ink from the host', withVersion.includes('currentColor'), 'ink is hardcoded')
 

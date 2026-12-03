@@ -9,14 +9,16 @@
     ".": "./src/index.js"
   },
   "files": [
-    "src"
+    "src",
+    "!src/__tests__",
+    "!src/agents"
   ],
   "sideEffects": false,
   "scripts": {
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "node test/render.mjs"
+    "test": "node src/__tests__/index.test.mjs"
   },
   "peerDependencies": {
     "react": ">=17"
